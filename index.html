@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow" data-publish>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Сезон · кафе с сезонным меню и бронью стола в {{город}}</title>
+<meta name="description" content="Кафе «Сезон» в {{город}}: сезонное меню с фото и ценами, закуски, горячее, десерты и напитки. Бронь стола – в один клик.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Сезон">
+<meta property="og:title" content="Кафе «Сезон» – сезонное меню и бронь стола в {{город}}">
+<meta property="og:description" content="Десять позиций сезона, фото блюд и честные цены. Выберите ужин и забронируйте стол в один клик.">
+<meta property="og:url" content="https://svetlana351-ship-it.github.io/cafe-demo">
+<meta property="og:image" content="https://svetlana351-ship-it.github.io/cafe-demo/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="assets/hero-m.webp" media="(max-width: 860px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/hero.webp" media="(min-width: 861px)" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23171015'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23f0b35a' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%23f4e7d6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vibe.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Сезон","description":"Кафе с сезонным меню, фото блюд и бронью стола.","url":"https://svetlana351-ship-it.github.io/cafe-demo","image":"https://svetlana351-ship-it.github.io/cafe-demo/assets/og.jpg","telephone":"{{телефон}}","openingHours":"{{часы}}","servesCuisine":"сезонная кухня","priceRange":"₽₽","address":{"@type":"PostalAddress","streetAddress":"{{адрес}}","addressLocality":"{{город}}","addressCountry":"RU"}}
+</script>
+<style>
+  /* ---- тема: тёмное бистро, слива + шафран ---- */
+  .v-page {
+    --v-canvas: #171015;
+    --v-surface: #23181f;
+    --v-ink: #f4e7d6;
+    --v-ink-soft: #b9a7a2;
+    --v-accent: #f0b35a;
+    --v-accent-ink: #1b1116;
+    --v-font-display: "Spectral", Georgia, "Times New Roman", serif;
+    --v-font-text: "Onest", "Segoe UI", system-ui, sans-serif;
+    --v-shadow-color: 3 1 3;
+    --v-radius: 12px;
+    --v-section: clamp(3.5rem, 8vw, 7rem);
+    --v-display-weight: 600;
+    --v-track-tight: -0.015em;
+    --v-track-normal: 0;
+    --v-edge: inset 0 1px 0 rgb(244 231 214 / .08);
+    --v-e1: 0 1px 2px rgb(var(--v-shadow-color) / .4), 0 8px 22px rgb(var(--v-shadow-color) / .35);
+    --v-e2: 0 2px 6px rgb(var(--v-shadow-color) / .45), 0 24px 60px rgb(var(--v-shadow-color) / .5);
+  }
+  html, body { background: #171015; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  .v-page, .v-page h1, .v-page h2, .v-page h3, .v-page p, .v-page a, .v-page button, .v-page span { hyphens: none; -webkit-hyphens: none; }
+  .v-page p { text-wrap: pretty; }
+  .v-page [hidden] { display: none !important; }
+  .v-page .v-btn { justify-content: center; text-align: center; }
+  .v-page [id] { scroll-margin-top: 5rem; }
+
+  /* ---- шапка ---- */
+  .bar { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: var(--v-4);
+    padding: var(--v-3) var(--v-gutter);
+    background: linear-gradient(to bottom, rgb(23 16 21 / .78), rgb(23 16 21 / 0));
+    transition: background-color .3s var(--v-ease-out), box-shadow .3s var(--v-ease-out); }
+  .bar.is-scrolled { background: rgb(23 16 21 / .92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--v-hair); }
+  .bar__mark { display: inline-flex; align-items: center; gap: .55em; min-height: 44px; text-decoration: none; color: var(--v-ink);
+    font-family: var(--v-font-display); font-size: clamp(1.05rem, 1rem + .35vw, 1.3rem); font-weight: 600; letter-spacing: .1em; white-space: nowrap; }
+  .bar__rim { position: relative; width: 1.15em; height: 1.15em; border: 1px solid var(--v-accent); border-radius: 50%; flex: none; }
+  .bar__rim::after { content: ""; position: absolute; left: 50%; top: 50%; width: .3em; height: .3em; border-radius: 50%; background: var(--v-accent); transform: translate(-50%, -50%); }
+  .bar__nav { display: flex; align-items: center; gap: clamp(1rem, 2.2vw, 2.1rem); }
+  .bar__nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--v-ink); text-decoration: none; font-size: .92rem; opacity: .84; transition: opacity .16s var(--v-ease-out), color .16s var(--v-ease-out); }
+  .bar__nav a:hover { opacity: 1; color: var(--v-accent); }
+  .bar__right { display: flex; align-items: center; gap: var(--v-4); }
+  .bar__tel { display: inline-flex; align-items: center; min-height: 44px; color: var(--v-ink); text-decoration: none; font-size: .88rem; white-space: nowrap; }
+  .bar__tel:hover { color: var(--v-accent); }
+  .bar .v-btn { font-size: .84rem; padding: .85em 1.25em; }
+  .bar__mobile-book { display: none; }
+  @media (max-width: 1200px) { .bar__tel { display: none; } }
+  @media (max-width: 1000px) {
+    .bar__nav { display: none; }
+    .bar__book { display: none; }
+    .bar__mobile-book { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .35rem; color: var(--v-ink); text-decoration: none;
+      font-size: .9rem; border-bottom: 1px solid var(--v-accent); }
+  }
+  @media (max-width: 600px) {
+    .bar__right { gap: var(--v-2); }
+    .bar__mark { font-size: 1.05rem; letter-spacing: .08em; }
+  }
+
+  /* ---- hero ---- */
+  .hero__back img { position: absolute; max-width: none; width: 100%; height: 112%; left: 0; top: -6%; object-fit: cover; object-position: 50% 50%; }
+  .hero__scrim { position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background: linear-gradient(90deg, rgb(23 16 21 / .94) 0%, rgb(23 16 21 / .78) 27%, rgb(23 16 21 / .22) 58%, transparent 78%),
+                linear-gradient(to top, rgb(23 16 21 / .86) 0%, rgb(23 16 21 / .18) 38%, transparent 64%); }
+  .hero__card { pointer-events: none; }
+  .hero__card figure { position: absolute; right: clamp(1.5rem, 6vw, 5.5rem); top: clamp(6.5rem, 16vh, 10rem); width: clamp(165px, 14vw, 215px);
+    padding: .5rem .5rem .7rem; border-radius: calc(var(--v-radius) - 2px); background: var(--v-surface);
+    box-shadow: 0 30px 70px rgb(var(--v-shadow-color) / .6), var(--v-edge); transform: rotate(3.5deg); }
+  .hero__card img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: calc(var(--v-radius) - 5px); }
+  .hero__card figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; padding: .65rem .15rem 0;
+    font-size: .78rem; color: var(--v-ink-soft); }
+  .hero__card figcaption b { font-family: var(--v-font-display); font-weight: 600; font-size: .92rem; color: var(--v-ink); }
+  .hero__card figcaption span { white-space: nowrap; color: var(--v-accent); }
+  .hero__card { z-index: 3; }
+  .hero__copy { z-index: 4; }
+  .hero__copy h1 { max-width: 14ch; font-size: clamp(2.5rem, 1.4rem + 3.4vw, 5rem); line-height: .98; }
+  .hero__copy .v-lede { margin-top: var(--v-4); max-width: 33ch; }
+  .hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--v-4); margin-top: var(--v-5); }
+  .hero__tel { color: var(--v-ink); text-decoration: none; font-size: var(--v-t-sm); }
+  .hero__tel b { font-weight: 500; color: var(--v-accent); white-space: nowrap; }
+  .hero__tel:hover b { text-decoration: underline; text-underline-offset: .18em; }
+  @media (max-width: 860px) {
+    .hero__copy { top: clamp(4.6rem, 14vh, 7rem); bottom: auto; left: var(--v-gutter); right: var(--v-gutter); max-width: none; }
+    .hero__copy h1 { max-width: none; font-size: clamp(2rem, 1.55rem + 2.4vw, 2.7rem); }
+    .hero__copy .v-lede { max-width: 31ch; margin-top: var(--v-3); }
+    .hero__card { display: none; }
+    .hero__scrim { background: linear-gradient(to bottom, rgb(23 16 21 / .96) 0%, rgb(23 16 21 / .86) 36%, rgb(23 16 21 / .28) 60%, rgb(23 16 21 / .12) 78%, transparent 100%); }
+    .hero__cta { margin-top: var(--v-4); gap: var(--v-3); }
+  }
+  @media (max-width: 600px) {
+    .hero__copy .v-lede { font-size: 1.05rem; line-height: 1.45; }
+    .hero__tel { width: 100%; text-align: center; }
+  }
+
+  /* ---- меню ---- */
+  .menu__head { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2rem, 5vw, 5rem); align-items: end; }
+  .menu__head h2 { max-width: 13ch; }
+  .menu__head .v-body { max-width: 43ch; justify-self: start; }
+  .menu__filters { display: flex; flex-wrap: wrap; gap: .35rem 1.6rem; margin-top: clamp(2rem, 4vw, 3.2rem); border-bottom: 1px solid var(--v-hair-strong); }
+  .menu__filter { position: relative; min-height: 44px; padding: 0 .1rem; color: var(--v-ink-soft); font-size: .95rem; letter-spacing: .01em;
+    transition: color .16s var(--v-ease-out); }
+  .menu__filter::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--v-accent);
+    transform: scaleX(0); transform-origin: left; transition: transform .25s var(--v-ease-out); }
+  .menu__filter:hover { color: var(--v-ink); }
+  .menu__filter.is-active { color: var(--v-ink); }
+  .menu__filter.is-active::after { transform: scaleX(1); }
+  .menu__board { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: clamp(2rem, 5.5vw, 5.5rem); align-items: start; margin-top: clamp(1.8rem, 4vw, 3.2rem); }
+  .menu__list { border-top: 1px solid var(--v-hair-strong); }
+  .dish { position: relative; display: block; width: 100%; min-height: 44px; padding: 1.15rem 0; border-bottom: 1px solid var(--v-hair); text-align: left;
+    color: var(--v-ink); animation: dishIn .48s var(--v-ease-out) both; animation-delay: calc(var(--i, 0) * 45ms); }
+  .dish::before { content: ""; position: absolute; inset: 0 calc(var(--v-gutter) * -0.4); background: color-mix(in oklab, var(--v-ink) 5%, transparent);
+    opacity: 0; transition: opacity .16s var(--v-ease-out); pointer-events: none; }
+  @media (hover: hover) and (pointer: fine) { .dish:hover::before { opacity: 1; } }
+  .dish:active .dish__name { color: var(--v-accent); }
+  .dish[aria-current="true"] .dish__name { color: var(--v-accent); }
+  .dish__top { display: flex; align-items: baseline; gap: .75rem; }
+  .dish__name { font-family: var(--v-font-display); font-weight: 600; font-size: clamp(1.1rem, .96rem + .45vw, 1.38rem); line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; transition: color .16s var(--v-ease-out); }
+  .dish__dots { flex: 1 1 1.5rem; min-width: 1rem; border-bottom: 1px dotted color-mix(in oklab, var(--v-ink-soft) 55%, transparent); transform: translateY(-.3em); }
+  .dish__price { font-weight: 600; font-size: .95rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .dish__desc { display: block; margin-top: .38rem; max-width: 44ch; color: var(--v-ink-soft); font-size: .95rem; line-height: 1.5; }
+  .dish__meta { display: block; margin-top: .35rem; color: color-mix(in oklab, var(--v-ink-soft) 76%, transparent); font-size: .8rem; }
+  @keyframes dishIn { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
+  .menu__stage { position: sticky; top: clamp(5.2rem, 9vh, 7rem); align-self: start; }
+  @media (max-height: 820px) { .menu__stage { position: static; } }
+  .plate { position: relative; width: min(100%, 29rem); margin-inline: auto; aspect-ratio: 1; }
+  .plate__ring { position: absolute; inset: 0; border: 1px solid color-mix(in oklab, var(--v-accent) 42%, transparent); border-radius: 50%; }
+  .plate__ring::before { content: ""; position: absolute; inset: 6%; border: 1px solid color-mix(in oklab, var(--v-ink) 10%, transparent); border-radius: 50%; }
+  .plate__imgs { position: absolute; inset: 6%; border-radius: 50%; overflow: hidden; background: var(--v-surface);
+    box-shadow: 0 34px 70px rgb(var(--v-shadow-color) / .62), var(--v-edge); }
+  .plate__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: rotate(-1.6deg) scale(1.045);
+    transition: opacity .55s var(--v-ease-out), transform .85s var(--v-ease-out); }
+  .plate__img.is-active { opacity: 1; transform: none; }
+  .plate__info { margin-top: var(--v-5); transition: opacity .18s var(--v-ease-out), transform .18s var(--v-ease-out); }
+  .plate__info.is-changing { opacity: 0; transform: translateY(6px); }
+  .plate__cat { font-family: var(--v-font-display); font-style: italic; font-size: 1.02rem; color: var(--v-accent); }
+  .plate__name { margin-top: .3rem; font-family: var(--v-font-display); font-weight: 600; font-size: clamp(1.75rem, 1.25rem + 1.25vw, 2.55rem); line-height: 1.04; letter-spacing: -.01em; text-wrap: balance; }
+  .plate__desc { margin-top: .75rem; max-width: 37ch; color: var(--v-ink-soft); line-height: 1.55; }
+  .plate__meta { display: flex; align-items: baseline; gap: 1rem; margin-top: 1rem; }
+  .plate__price { font-family: var(--v-font-display); font-weight: 600; font-size: 2rem; line-height: 1; color: var(--v-accent); font-variant-numeric: tabular-nums; }
+  .plate__weight { color: var(--v-ink-soft); font-size: .88rem; }
+  .plate__add { margin-top: 1.25rem; }
+  .tray { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: start;
+    margin-top: clamp(2.5rem, 5vw, 4.5rem); padding: clamp(1.25rem, 2.5vw, 2rem); border: 1px solid var(--v-hair); border-radius: var(--v-radius);
+    background: color-mix(in oklab, var(--v-surface) 82%, var(--v-canvas)); }
+  .tray__head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  .tray__title { font-family: var(--v-font-display); font-size: clamp(1.25rem, 1.1rem + .5vw, 1.55rem); font-weight: 600; line-height: 1.15; }
+  .tray__count { color: var(--v-ink-soft); font-size: .85rem; white-space: nowrap; }
+  .tray__count.is-bump { animation: trayBump .3s var(--v-ease-out); }
+  @keyframes trayBump { 0% { transform: scale(1); } 45% { transform: scale(1.14); } 100% { transform: scale(1); } }
+  .tray__empty { margin-top: .75rem; max-width: 46ch; color: var(--v-ink-soft); font-size: .93rem; line-height: 1.5; }
+  .tray__list { margin-top: .75rem; border-top: 1px solid var(--v-hair); }
+  .tray__item { display: flex; align-items: center; gap: .75rem; padding: .35rem 0; border-bottom: 1px solid var(--v-hair); animation: trayIn .35s var(--v-ease-out) both; }
+  @keyframes trayIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .tray__item-name { flex: 1; min-width: 0; font-size: .93rem; line-height: 1.35; }
+  .tray__item-price { flex: none; font-weight: 600; font-size: .9rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tray__remove { flex: none; min-height: 44px; padding: 0 .35rem; color: var(--v-ink-soft); font-size: .78rem; text-decoration: underline; text-underline-offset: .16em; }
+  .tray__remove:hover { color: var(--v-accent); }
+  .tray__total { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-bottom: .75rem; border-bottom: 1px solid var(--v-hair-strong); }
+  .tray__total span { color: var(--v-ink-soft); font-size: .85rem; }
+  .tray__total b { font-family: var(--v-font-display); font-size: 1.8rem; font-weight: 600; color: var(--v-accent); font-variant-numeric: tabular-nums; }
+  .tray__actions { display: grid; gap: .65rem; margin-top: 1rem; }
+  .tray__actions .v-btn { width: 100%; }
+  .tray__copy { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: .8em 1em; border: 1px solid var(--v-ink-soft); border-radius: 999px;
+    color: var(--v-ink); font-size: var(--v-t-sm); font-weight: 500; text-align: center; transition: border-color .16s var(--v-ease-out), background-color .16s var(--v-ease-out); }
+  .tray__copy:hover { border-color: var(--v-accent); color: var(--v-accent); }
+  .tray__copy:disabled { opacity: .42; cursor: not-allowed; }
+  .tray__note { margin-top: .85rem; color: var(--v-ink-soft); font-size: .78rem; line-height: 1.5; }
+  .tray__status { margin-top: .45rem; min-height: 1.2em; color: var(--v-accent); font-size: .8rem; line-height: 1.4; }
+  .menu__note { margin-top: 1.25rem; color: var(--v-ink-soft); font-size: .8rem; }
+  @media (max-width: 860px) {
+    .menu__head { grid-template-columns: 1fr; gap: var(--v-4); align-items: start; }
+    .menu__head h2 { max-width: 16ch; }
+    .menu__head .v-body { max-width: none; }
+    .menu__board { grid-template-columns: 1fr; gap: var(--v-6); }
+    .menu__stage { position: static; order: -1; }
+    .plate { width: min(100%, 20rem); }
+    .plate__info { margin-top: var(--v-4); }
+    .tray { grid-template-columns: 1fr; gap: var(--v-5); }
+  }
+  @media (max-width: 600px) {
+    .menu__filters { gap: .15rem 1.05rem; }
+    .menu__filter { font-size: .9rem; }
+    .dish__top { flex-wrap: wrap; gap: .15rem .5rem; }
+    .dish__dots { display: none; }
+    .dish__price { margin-left: auto; }
+    .tray__actions .v-btn, .tray__copy { width: 100%; }
+  }
+
+  /* ---- о нас ---- */
+  .about__grid { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+  .about__fig img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--v-radius); box-shadow: var(--v-e2); }
+  .about__fig figcaption { margin-top: .75rem; color: var(--v-ink-soft); font-size: .82rem; line-height: 1.45; }
+  .about__copy h2 { max-width: 11ch; }
+  .about__copy .v-body { max-width: 47ch; }
+  .about__facts { display: grid; gap: 0; margin-top: var(--v-4); border-top: 1px solid var(--v-hair-strong); }
+  .about__facts li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--v-hair); }
+  .about__facts span { font-family: var(--v-font-display); font-size: 1rem; color: var(--v-accent); }
+  .about__facts p { margin: 0; color: var(--v-ink-soft); font-size: .93rem; line-height: 1.5; }
+  @media (max-width: 860px) {
+    .about__grid { grid-template-columns: 1fr; gap: var(--v-6); }
+    .about__fig { max-width: 26rem; }
+    .about__fig img { aspect-ratio: 4 / 5; }
+    .about__copy h2 { max-width: 14ch; }
+  }
+  @media (max-width: 480px) {
+    .about__facts li { grid-template-columns: 4.8rem minmax(0, 1fr); gap: .75rem; }
+  }
+
+  /* ---- вечер: как забронировать ---- */
+  .eve__img img { position: absolute; max-width: none; width: 100%; height: 112%; left: 0; top: -6%; object-fit: cover; object-position: 50% 50%; }
+  .eve__scrim { position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background: linear-gradient(90deg, rgb(23 16 21 / .96) 0%, rgb(23 16 21 / .8) 34%, rgb(23 16 21 / .18) 66%, transparent 84%),
+                linear-gradient(to top, rgb(23 16 21 / .7), transparent 42%); }
+  .eve { position: absolute; inset: 0; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); gap: clamp(2rem, 6vw, 7rem); align-items: center;
+    padding: clamp(5rem, 12vh, 8rem) var(--v-gutter) clamp(2rem, 6vh, 4rem); }
+  .eve__copy h2 { max-width: 11ch; }
+  .eve__copy .v-lede { margin-top: var(--v-4); max-width: 31ch; }
+  .eve__steps { display: grid; }
+  .eve__steps > * { grid-area: 1 / 1; align-self: start; }
+  .eve__step { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: .9rem; }
+  .eve__num { display: inline-flex; align-items: center; justify-content: center; width: 2.1rem; height: 2.1rem; border: 1px solid var(--v-accent); border-radius: 50%;
+    color: var(--v-accent); font-family: var(--v-font-display); font-size: 1rem; line-height: 1; }
+  .eve__step h3 { font-family: var(--v-font-display); font-weight: 600; font-size: clamp(1.35rem, 1.15rem + .6vw, 1.8rem); line-height: 1.12; }
+  .eve__step p { grid-column: 2; margin-top: .55rem; max-width: 35ch; color: var(--v-ink-soft); font-size: .97rem; line-height: 1.55; }
+  .eve__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--v-4); margin-top: var(--v-6); }
+  .eve__tel { color: var(--v-ink); text-decoration: none; font-size: var(--v-t-sm); }
+  .eve__tel b { color: var(--v-accent); font-weight: 500; white-space: nowrap; }
+  .eve__tel:hover b { text-decoration: underline; text-underline-offset: .18em; }
+  @media (max-width: 860px) {
+    .eve__img img { object-position: 62% 50%; }
+    .eve__scrim { background: linear-gradient(to bottom, rgb(23 16 21 / .96) 0%, rgb(23 16 21 / .84) 44%, rgb(23 16 21 / .68) 68%, rgb(23 16 21 / .82) 100%); }
+    .eve { grid-template-columns: 1fr; gap: var(--v-5); align-content: center; padding-top: clamp(4.5rem, 12vh, 6.5rem); }
+    .eve__copy h2 { max-width: 14ch; }
+    .eve__copy .v-lede { max-width: 30ch; }
+    .eve__step h3 { font-size: 1.35rem; }
+    .eve__step p { font-size: .93rem; }
+    .eve__cta { margin-top: var(--v-5); gap: var(--v-3); }
+  }
+  @media (max-width: 600px) {
+    .eve__copy .v-lede { font-size: 1.02rem; line-height: 1.45; }
+    .eve__tel { width: 100%; text-align: center; }
+  }
+
+  /* ---- контакты и финальное действие ---- */
+  .close { position: relative; padding: var(--v-section) 0 0; }
+  .close__inner { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .close__lead h2 { max-width: 10ch; font-size: clamp(2.8rem, 1.4rem + 4.4vw, 5.5rem); line-height: .98; }
+  .close__lead .v-lede { margin-top: var(--v-4); max-width: 32ch; }
+  .close__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--v-4); margin-top: var(--v-5); }
+  .close__tel { color: var(--v-ink); text-decoration: none; font-size: var(--v-t-sm); }
+  .close__tel:hover { color: var(--v-accent); }
+  .close__meta { display: grid; border-top: 1px solid var(--v-hair-strong); }
+  .close__row { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); gap: .75rem; padding: .9rem 0; border-bottom: 1px solid var(--v-hair); }
+  .close__row > span { color: var(--v-ink-soft); font-size: .82rem; }
+  .close__row p { margin: 0; font-size: .95rem; line-height: 1.45; }
+  .close__row a { color: var(--v-ink); text-decoration-color: var(--v-accent); text-underline-offset: .16em; }
+  .close__row a:hover { color: var(--v-accent); }
+  .map { position: relative; display: block; width: min(100% - 2 * var(--v-gutter), 76rem); margin: clamp(2rem, 4vw, 3.5rem) auto 0; aspect-ratio: 21 / 8; min-height: 210px;
+    overflow: hidden; border: 1px solid var(--v-hair); border-radius: var(--v-radius); background: #1c1219; text-decoration: none;
+    transition: border-color .2s var(--v-ease-out); }
+  .map::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(23 16 21 / .88) 0%, rgb(23 16 21 / .18) 45%, transparent 70%); pointer-events: none; }
+  .map__art { position: absolute; inset: 0; width: 100%; height: 100%; color: color-mix(in oklab, var(--v-ink) 24%, transparent); opacity: .62; }
+  .map__pin { position: absolute; left: 52%; top: 43%; width: 16px; height: 16px; border-radius: 50%; background: var(--v-accent); z-index: 1;
+    box-shadow: 0 0 0 8px color-mix(in oklab, var(--v-accent) 16%, transparent), 0 0 0 18px color-mix(in oklab, var(--v-accent) 7%, transparent);
+    transform: translate(-50%, -50%); transition: transform .25s var(--v-ease-out); }
+  .map__label { position: absolute; left: var(--v-gutter); bottom: var(--v-gutter); z-index: 2; display: grid; gap: .2rem; color: var(--v-ink); }
+  .map__label b { font-family: var(--v-font-display); font-size: clamp(1.1rem, 1rem + .5vw, 1.4rem); font-weight: 600; line-height: 1.2; }
+  .map__label span { color: var(--v-ink-soft); font-size: .82rem; }
+  .map__open { position: absolute; right: var(--v-gutter); bottom: var(--v-gutter); z-index: 2; color: var(--v-accent); font-size: .85rem; }
+  .map:hover { border-color: color-mix(in oklab, var(--v-accent) 60%, transparent); }
+  .map:hover .map__pin { transform: translate(-50%, -50%) scale(1.15); }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 2rem; margin-top: clamp(2.5rem, 5vw, 4rem); padding: var(--v-5) 0 var(--v-6);
+    border-top: 1px solid var(--v-hair); color: var(--v-ink-soft); font-size: .82rem; }
+  .foot__nav { display: none; flex-wrap: wrap; gap: .5rem 1rem; }
+  .foot__nav a { color: var(--v-ink); text-decoration: none; font-size: .84rem; }
+  .foot__nav a:hover { color: var(--v-accent); }
+  .foot__more { color: var(--v-ink-soft); }
+  @media (max-width: 860px) {
+    .close__inner { grid-template-columns: 1fr; gap: var(--v-6); }
+    .close__lead h2 { max-width: 13ch; font-size: clamp(2.2rem, 1.6rem + 2.8vw, 3rem); }
+    .map { aspect-ratio: 4 / 3; }
+    .map__open { display: none; }
+    .foot__nav { display: flex; order: -1; width: 100%; padding-bottom: .75rem; border-bottom: 1px solid var(--v-hair); }
+  }
+  @media (max-width: 600px) {
+    .close__tel { width: 100%; text-align: center; }
+    .close__row { grid-template-columns: 5.2rem minmax(0, 1fr); gap: .5rem; }
+    .map__label { left: var(--v-4); bottom: var(--v-4); right: var(--v-4); }
+    .map__label span { font-size: .78rem; }
+    .foot { align-items: flex-start; flex-direction: column; gap: .5rem; }
+  }
+
+  /* ---- общее мобильное правило ---- */
+  @media (max-width: 600px) {
+    .v-page .v-btn { width: 100%; }
+  }
+
+  /* движок обнуляет font/цвет/рамку у любых <button>; возвращаем свои кнопки */
+  .v-page .menu__filter { color: var(--v-ink-soft); font-size: .95rem; }
+  .v-page .menu__filter:hover,
+  .v-page .menu__filter.is-active { color: var(--v-ink); }
+  .v-page .dish { border-bottom: 1px solid var(--v-hair); color: var(--v-ink); }
+  .v-page .tray__copy { border: 1px solid var(--v-ink-soft); color: var(--v-ink); font-size: var(--v-t-sm); font-weight: 500; line-height: 1.6; }
+  .v-page .tray__copy:hover { border-color: var(--v-accent); color: var(--v-accent); }
+  .v-page .tray__remove { color: var(--v-ink-soft); font-size: .78rem; }
+  .v-page button.v-btn { background: var(--v-accent); color: var(--v-accent-ink); font-size: var(--v-t-sm); font-weight: 600; letter-spacing: .01em; line-height: 1.6; }
+  .v-page button.v-btn--ghost { background: transparent; color: var(--v-ink); }
+
+  /* ---- без анимаций: мягче, не ноль ---- */
+  @media (prefers-reduced-motion: reduce) {
+    .v-page .plate__img { transition: none; }
+    .v-page .plate__info { transition: none; }
+    .v-page .dish { animation: none; }
+    .v-page .tray__item { animation: none; }
+    .v-page .tray__count.is-bump { animation: none; }
+    .v-page .dish::before, .v-page .menu__filter::after { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="v-page">
+  <span data-v-progress></span>
+  <div class="v-grain" aria-hidden="true"></div>
+
+  <header class="bar">
+    <a class="bar__mark" href="#top" aria-label="Сезон – на главную">
+      <i class="bar__rim" aria-hidden="true"></i>
+      <span class="bar__mark__text">СЕЗОН</span>
+    </a>
+    <nav class="bar__nav" aria-label="Разделы сайта">
+      <a href="#top">Главная</a>
+      <a href="#menu">Меню</a>
+      <a href="#about">О нас</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="bar__right">
+      <a class="bar__tel" href="tel:{{телефон}}">{{телефон}}</a>
+      <a class="v-btn bar__book" href="{{ссылка-брони}}" rel="noopener">Забронировать стол</a>
+      <a class="bar__mobile-book" href="#contacts">Бронь</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 1 · ГЛАВНАЯ: узнавание -->
+    <section id="top" data-v-act="pin" data-v-span="2.2" data-v-drift="#171015" aria-label="Кафе «Сезон» – сезонное меню и бронь стола">
+      <div data-v-stage>
+        <div class="v-layer hero__back" data-v-parallax="-0.5">
+          <picture>
+            <source media="(max-width: 860px)" srcset="assets/hero-m.webp">
+            <img src="assets/hero.webp" alt="Столик в кафе «Сезон»: паста с белыми грибами, бокал вина и ветка в вазе" width="1920" height="1080" fetchpriority="high">
+          </picture>
+        </div>
+        <div class="hero__scrim" aria-hidden="true"></div>
+        <div class="v-layer hero__card" data-v-parallax="-0.22" aria-hidden="true">
+          <figure>
+            <img src="assets/dish-tart.webp" alt="" width="800" height="800" decoding="async">
+            <figcaption><b>Тарт с грушей</b><span>420 ₽</span></figcaption>
+          </figure>
+        </div>
+        <div class="v-copy v-copy--lead hero__copy" data-v-cue="0 0.86 0 0.12">
+          <h1 class="v-display v-display--xl" data-v-kinetic="lines">Кафе с сезонным меню и бронью стола в {{город}}</h1>
+          <p class="v-lede">Сезонные блюда, которые хочется заказать сразу, и стол, который можно забронировать в один клик.</p>
+          <div class="hero__cta">
+            <a class="v-btn" href="{{ссылка-брони}}" rel="noopener">Забронировать стол</a>
+            <a class="hero__tel" href="tel:{{телефон}}">или позвоните <b>{{телефон}}</b></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · МЕНЮ: выбор блюд с анимацией -->
+    <section class="v-section menu-sec" id="menu" data-v-act="flow" data-v-drift="#1b1218" aria-label="Меню кафе">
+      <div class="v-wrap">
+        <div class="menu__head" data-v-in data-v-stagger="70">
+          <h2 class="v-display v-display--lg">Меню, которое хочется заказать</h2>
+          <p class="v-body v-soft">Сезонные позиции: закуски к началу вечера, горячее на огне и десерты, ради которых стоит остаться. Выберите блюдо – покажем его крупно.</p>
+        </div>
+
+        <div class="menu__filters" role="group" aria-label="Разделы меню" data-v-in data-v-stagger="50">
+          <button type="button" class="menu__filter is-active" data-filter="snacks" aria-pressed="true">Закуски</button>
+          <button type="button" class="menu__filter" data-filter="hot" aria-pressed="false">Горячее</button>
+          <button type="button" class="menu__filter" data-filter="desserts" aria-pressed="false">Десерты</button>
+          <button type="button" class="menu__filter" data-filter="drinks" aria-pressed="false">Напитки</button>
+        </div>
+
+        <div class="menu__board" data-v-in data-v-stagger="80">
+          <div class="menu__list" id="menuList">
+            <!-- Закуски -->
+            <button type="button" class="dish" data-dish="tartar" data-cat="snacks" data-cat-name="Закуска" data-price="690" aria-current="true">
+              <span class="dish__top"><span class="dish__name">Тартар из говядины</span><span class="dish__dots" aria-hidden="true"></span><span class="dish__price v-nums">690 ₽</span></span>
+              <span class="dish__desc">Говядина, желток, тост, корнишоны и чёрный перец.</span>
+              <span class="dish__meta">180 г</span>
+            </button>
+            <button type="button" class="dish" data-dish="salad" data-cat="snacks" data-cat-name="Закуска" data-price="540">
+              <span class="dish__top"><span class="dish__name">Салат с печёной грушей</span><span class="dish__dots" aria-hidden="true"></span><span class="dish__price v-nums">540 ₽</span></span>
+              <span class="dish__desc">Груша, горгонзола, грецкий орех, горькие листья и медовый соус.</span>
+              <span class="dish__meta">210 г</span>
+            </button>
+            <button type="button" class="dish" data-dish="soup" data-cat="snacks" data-cat-name="Закуска" data-price="390">
+              <span class="dish__top"><span class="dish__name">Крем-суп из тыквы</span><span class="dish__dots" aria-hidden="true"></span><span class="dish__price v-nums">390 ₽</span></span>
+              <span class="dish__desc">Тыква, сливки, тыквенные семечки и трюфельное масло.</span>
+              <span class="dish__meta">300 мл</span>
+            </button>
+            <!-- Горячее -->
+            <button type="button" class="dish" data-dish="pasta" data-cat="hot" data-cat-name="Горячее" data-price="620" hidden>
+              <span class="dish__top"><span class="dish__name">Паста с белыми грибами</span><span class="dish__dots" aria-hidden="true"></span><span class="dish__price v-nums">620 ₽</span></span>
+              <span class="dish__desc">Тальятелле, белые грибы, пармезан и петрушка.</span>
+              <span class="dish__meta">280 г</span>
+            </button>
+            <button type="button" class="dish" data-dish="fish" data-cat="hot" data-cat-name="Горячее" data-price="890" hidden>
+              <span class="dish__top"><span class="dish__name">Треска с пюре из сельдерея</span><span class="dish__dots" aria-hidden="true"></span><span class="dish__price v-nums">890 ₽</span></span>
+              <span class="dish__desc">Треска, пюре из сельдерея, соус бер-блан и зелень.</span>
+              <span class="dish__meta">260 г</span>
+            </button>
+            <button type="button" class="dish" data-dish="steak" data-cat="hot" data-cat-name="Горячее" data-price="1490" hidden>
+              <span class="dish__top"><span class="dish__name">Стейк рибай</span><span class="dish__dots" aria-hidden="true"></span><span class="dish__price v-nums">1 490 ₽</span></span>
+              <span class="dish__desc">Рибай средней прожарки, картофель конфи, чимичурри и зелёный лук.</span>
+              <span class="dish__meta">350 г</span>
+            </button>
+            <!-- Десерты -->
+            <button type="button" class="dish" data-dish="tart" data-cat="desserts" data-cat-name="Десерт" data-price="420" hidden>
+              <span class="dish__top"><span class="dish__name">Тарт с грушей</span><span class="dish__dots" aria-hidden="true"></span><span class="dish__price v-nums">420 ₽</span></span>
+              <span class="dish__desc">Карамелизованная груша, солёная карамель и сливки.</span>
+              <span class="dish__meta">140 г</span>
+            </button>
+            <button type="button" class="dish" data-dish="fondant" data-cat="desserts" data-cat-name="Десерт" data-price="450" hidden>
+              <span class="dish__top"><span class="dish__name">Шоколадный фондан</span><span class="dish__dots" aria-hidden="true"></span><span class="dish__price v-nums">450 ₽</span></span>
+              <span class="dish__desc">Тёплый шоколад, мороженое из ванили и какао-бобы.</span>
+              <span class="dish__meta">160 г</span>
+            </button>
+            <!-- Напитки -->
+            <button type="button" class="dish" data-dish="tea" data-cat="drinks" data-cat-name="Напиток" data-price="290" hidden>
+              <span class="dish__top"><span class="dish__name">Облепиховый чай</span><span class="dish__dots" aria-hidden="true"></span><span class="dish__price v-nums">290 ₽</span></span>
+              <span class="dish__desc">Облепиха, мёд и розмарин.</span>
+              <span class="dish__meta">400 мл</span>
+            </button>
+            <button type="button" class="dish" data-dish="lemonade" data-cat="drinks" data-cat-name="Напиток" data-price="320" hidden>
+              <span class="dish__top"><span class="dish__name">Лимонад «Хвоя-лайм»</span><span class="dish__dots" aria-hidden="true"></span><span class="dish__price v-nums">320 ₽</span></span>
+              <span class="dish__desc">Хвоя, лайм, газировка и лёд.</span>
+              <span class="dish__meta">350 мл</span>
+            </button>
+          </div>
+
+          <aside class="menu__stage" aria-label="Выбранное блюдо">
+            <div class="plate">
+              <span class="plate__ring" aria-hidden="true"></span>
+              <div class="plate__imgs">
+                <img class="plate__img is-active" data-dish="tartar" src="assets/dish-tartar.webp" alt="Тартар из говядины с яичным желтком и тостом на тёмной тарелке" width="800" height="800" decoding="async">
+                <img class="plate__img" data-dish="salad" src="assets/dish-salad.webp" alt="Салат с печёной грушей, голубым сыром и грецким орехом на тёмной тарелке" width="800" height="800" loading="lazy" decoding="async">
+                <img class="plate__img" data-dish="soup" src="assets/dish-soup.webp" alt="Крем-суп из тыквы с семечками и трюфельным маслом в тёмной чаше" width="800" height="800" loading="lazy" decoding="async">
+                <img class="plate__img" data-dish="pasta" src="assets/dish-pasta.webp" alt="Паста тальятелле с белыми грибами и пармезаном" width="800" height="800" loading="lazy" decoding="async">
+                <img class="plate__img" data-dish="fish" src="assets/dish-fish.webp" alt="Треска с золотистой корочкой, пюре из сельдерея и соусом бер-блан" width="800" height="800" loading="lazy" decoding="async">
+                <img class="plate__img" data-dish="steak" src="assets/dish-steak.webp" alt="Стейк рибай с картофелем конфи и соусом чимичурри" width="800" height="800" loading="lazy" decoding="async">
+                <img class="plate__img" data-dish="tart" src="assets/dish-tart.webp" alt="Тарт с карамелизованной грушей, солёной карамелью и сливками" width="800" height="800" loading="lazy" decoding="async">
+                <img class="plate__img" data-dish="fondant" src="assets/dish-fondant.webp" alt="Шоколадный фондан с жидкой серединой и ванильным мороженым" width="800" height="800" loading="lazy" decoding="async">
+                <img class="plate__img" data-dish="tea" src="assets/dish-tea.webp" alt="Облепиховый чай с мёдом и розмарином в стеклянной чашке" width="800" height="800" loading="lazy" decoding="async">
+                <img class="plate__img" data-dish="lemonade" src="assets/dish-lemonade.webp" alt="Лимонад с лаймом и хвоей в высоком стеклянном стакане" width="800" height="800" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <div class="plate__info" id="plateInfo">
+              <p class="plate__cat" id="plateCat">Закуска</p>
+              <h3 class="plate__name" id="plateName">Тартар из говядины</h3>
+              <p class="plate__desc" id="plateDesc">Говядина, желток, тост, корнишоны и чёрный перец.</p>
+              <div class="plate__meta">
+                <span class="plate__price v-nums" id="platePrice">690 ₽</span>
+                <span class="plate__weight" id="plateWeight">180 г</span>
+              </div>
+              <button type="button" class="v-btn v-btn--ghost plate__add" id="plateAdd" data-add="tartar" aria-pressed="false">Добавить в ужин</button>
+            </div>
+          </aside>
+        </div>
+
+        <div class="tray" data-v-in data-v-stagger="70">
+          <div class="tray__main">
+            <div class="tray__head">
+              <h3 class="tray__title">Ваш ужин</h3>
+              <span class="tray__count" id="trayCount">0 блюд</span>
+            </div>
+            <p class="tray__empty" id="trayEmpty">Пока ничего не выбрано. Нажмите «Добавить» у блюда – соберём ужин.</p>
+            <ul class="tray__list" id="trayList" hidden></ul>
+          </div>
+          <div class="tray__side">
+            <div class="tray__total" id="trayTotalRow" hidden>
+              <span>Итого</span>
+              <b id="trayTotal">0 ₽</b>
+            </div>
+            <div class="tray__actions">
+              <a class="v-btn" href="{{ссылка-брони}}" rel="noopener">Забронировать стол</a>
+              <button class="tray__copy" type="button" id="trayCopy" disabled>Скопировать список</button>
+            </div>
+            <p class="tray__note">Это подборка, а не заказ: состав и сумму подтвердит администратор.</p>
+            <p class="tray__status" id="trayStatus" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+        <p class="menu__note">Меню сезонное: позиции и цены могут меняться – уточняйте у администратора.</p>
+      </div>
+    </section>
+
+    <!-- 3 · О НАС -->
+    <section class="v-section about" id="about" data-v-act="flow" data-v-drift="#171015" aria-label="О кафе «Сезон»">
+      <div class="v-wrap about__grid">
+        <figure class="about__fig" data-v-reveal="up" data-v-reveal-at="0.12 0.46" data-v-tilt="3">
+          <img src="assets/about.webp" alt="Столик у окна в кафе «Сезон»: бокалы, свеча и льняная салфетка" width="1000" height="1333" loading="lazy" decoding="async">
+          <figcaption>Столик у окна – бронируйте заранее</figcaption>
+        </figure>
+        <div class="about__copy v-stack" data-v-in data-v-stagger="70">
+          <h2 class="v-display v-display--lg">Сначала меню. Потом стол.</h2>
+          <p class="v-body">«Сезон» – кафе о простых продуктах и внимании к деталям. Мы готовим то, что хочется заказать без долгих раздумий: закуски к началу вечера, горячее на огне и десерты, ради которых стоит остаться.</p>
+          <p class="v-body v-soft">Меню небольшое и меняется вместе с сезоном. Выбирайте блюда на этой странице, а стол бронируйте заранее – так проще поймать место у окна.</p>
+          <ul class="about__facts">
+            <li><span>Меню</span><p>Закуски, горячее, десерты и напитки – всё на одной странице.</p></li>
+            <li><span>Бронь</span><p>Через кнопку на сайте или по телефону – как вам удобнее.</p></li>
+            <li><span>Вечер</span><p>Столы на двоих и на компанию; нужен стол у окна – скажите при брони.</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · ВЕЧЕР: как забронировать -->
+    <section id="evening" data-v-act="pin" data-v-span="2" data-v-drift="#1b1218" aria-label="Как забронировать стол">
+      <div data-v-stage>
+        <div class="v-layer eve__img" data-v-parallax="-0.4">
+          <img src="assets/evening.webp" alt="Зал кафе «Сезон» вечером: столы со свечами, тёплые подвесные лампы и бар в глубине" width="1920" height="1080" loading="lazy" decoding="async">
+        </div>
+        <div class="eve__scrim" aria-hidden="true"></div>
+        <div class="eve">
+          <div class="eve__copy" data-v-cue="0 1 0 0" data-v-rise="0">
+            <h2 class="v-display v-display--lg">Вечер начинается с брони</h2>
+            <p class="v-lede">Напишите, когда и сколько вас, – администратор подтвердит стол и подскажет, что стоит попробовать.</p>
+          </div>
+          <div class="eve__side">
+            <div class="eve__steps">
+              <div class="eve__step" data-v-cue="0 0.34 0 0.06">
+                <span class="eve__num" aria-hidden="true">1</span>
+                <h3>Выбираете время</h3>
+                <p>Дата, время и число гостей. Нужен стол у окна или на компанию – скажите сразу.</p>
+              </div>
+              <div class="eve__step" data-v-cue="0.36 0.66 0.06 0.06">
+                <span class="eve__num" aria-hidden="true">2</span>
+                <h3>Пишете нам</h3>
+                <p>Нажмите «Забронировать стол» и отправьте сообщение. Бронь подтвердит администратор.</p>
+              </div>
+              <div class="eve__step" data-v-cue="0.68 1 0.06 0">
+                <span class="eve__num" aria-hidden="true">3</span>
+                <h3>Приходите к своему времени</h3>
+                <p>Стол ждёт вас в указанный час. Если планы изменились, предупредите заранее – подберём другое время.</p>
+              </div>
+            </div>
+            <div class="eve__cta" data-v-cue="0.72 1 0.06 0">
+              <a class="v-btn" href="{{ссылка-брони}}" rel="noopener">Забронировать стол</a>
+              <a class="eve__tel" href="tel:{{телефон}}">или позвоните <b>{{телефон}}</b></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · КОНТАКТЫ и финальное действие -->
+    <section class="close" id="contacts" data-v-act="flow" data-v-drift="#171015" aria-label="Контакты и бронь">
+      <div class="close__inner v-wrap">
+        <div class="close__lead" data-v-in data-v-stagger="80">
+          <h2 class="v-display v-display--xl">Стол ждёт вас</h2>
+          <p class="v-lede">Напишите, когда и сколько вас, – подтвердим бронь и подскажем, что попробовать.</p>
+          <div class="close__cta">
+            <a class="v-btn" href="{{ссылка-брони}}" rel="noopener" data-v-magnet="0.22" data-v-rise="0">Забронировать стол</a>
+            <a class="close__tel" href="tel:{{телефон}}">{{телефон}}</a>
+          </div>
+        </div>
+        <div class="close__meta" data-v-in data-v-stagger="70">
+          <div class="close__row"><span>Адрес</span><p>{{адрес}}, {{город}}</p></div>
+          <div class="close__row"><span>Часы</span><p>{{часы}}</p></div>
+          <div class="close__row"><span>Телефон</span><p><a href="tel:{{телефон}}">{{телефон}}</a></p></div>
+          <div class="close__row"><span>Карта</span><p><a href="https://yandex.ru/maps/?text={{адрес}}%2C%20{{город}}" target="_blank" rel="noopener">Открыть на карте</a></p></div>
+        </div>
+      </div>
+
+      <a class="map" href="https://yandex.ru/maps/?text={{адрес}}%2C%20{{город}}" target="_blank" rel="noopener" aria-label="Открыть адрес кафе на Яндекс.Картах">
+        <svg class="map__art" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M-50 300 C 200 240 360 360 600 300 S 950 200 1250 260"/>
+            <path d="M-50 180 C 150 140 420 220 620 170 S 980 90 1250 150"/>
+            <path d="M-50 80 C 230 100 500 20 760 80 S 1100 170 1250 120"/>
+            <path d="M120 -20 C 160 100 100 260 150 440"/>
+            <path d="M420 -20 C 380 160 480 260 440 440"/>
+            <path d="M760 -20 C 820 120 700 280 760 440"/>
+            <path d="M1020 -20 C 980 120 1080 280 1030 440"/>
+            <path d="M260 0 L 300 420 M 560 0 L 600 420 M 900 0 L 860 420"/>
+          </g>
+        </svg>
+        <span class="map__pin" aria-hidden="true"></span>
+        <span class="map__label"><b>{{адрес}}</b><span>{{город}}</span></span>
+        <span class="map__open">Открыть на карте</span>
+      </a>
+
+      <footer class="foot">
+        <span>Сезон · {{город}}</span>
+        <nav class="foot__nav" aria-label="Разделы сайта">
+          <a href="#top">Главная</a>
+          <a href="#menu">Меню</a>
+          <a href="#about">О нас</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+        <span data-slot-optional>{{юрлицо}}</span>
+        <span class="foot__more">Сезонная кухня · бронь стола · {{часы}}</span>
+      </footer>
+    </section>
+
+  </main>
+</div>
+
+<script src="vibe.js"></script>
+<script>
+  (function () {
+    "use strict";
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var page = document.querySelector(".v-page");
+
+    if (window.matchMedia("(max-width: 860px)").matches) {
+      var top = document.getElementById("top");
+      var evening = document.getElementById("evening");
+      if (top) top.setAttribute("data-v-span", "1.8");
+      if (evening) evening.setAttribute("data-v-span", "1.8");
+    }
+    if (window.Vibe) Vibe.mount(page);
+
+    /* шапка */
+    var bar = document.querySelector(".bar"), scrolled = null;
+    function onBar() {
+      var s = window.scrollY > 40;
+      if (s !== scrolled) { scrolled = s; bar.classList.toggle("is-scrolled", s); }
+    }
+    window.addEventListener("scroll", onBar, { passive: true });
+    onBar();
+
+    /* ---- меню: выбор блюда и сборка ужина ---- */
+    var rows = Array.prototype.slice.call(document.querySelectorAll(".dish"));
+    var filters = Array.prototype.slice.call(document.querySelectorAll(".menu__filter"));
+    var plateImgs = Array.prototype.slice.call(document.querySelectorAll(".plate__img"));
+    var info = document.getElementById("plateInfo");
+    var plateCat = document.getElementById("plateCat");
+    var plateName = document.getElementById("plateName");
+    var plateDesc = document.getElementById("plateDesc");
+    var platePrice = document.getElementById("platePrice");
+    var plateWeight = document.getElementById("plateWeight");
+    var plateAdd = document.getElementById("plateAdd");
+    var trayList = document.getElementById("trayList");
+    var trayEmpty = document.getElementById("trayEmpty");
+    var trayCount = document.getElementById("trayCount");
+    var trayTotalRow = document.getElementById("trayTotalRow");
+    var trayTotal = document.getElementById("trayTotal");
+    var trayCopy = document.getElementById("trayCopy");
+    var trayStatus = document.getElementById("trayStatus");
+    var tray = document.querySelector(".tray");
+    var brandEl = document.querySelector(".bar__mark__text");
+    var brand = brandEl ? brandEl.textContent.trim() : "Сезон";
+    var active = "tartar";
+    var selected = [];
+    var swapTimer = null;
+    var copyTimer = null;
+    var currentCat = "snacks";
+    plateImgs.forEach(function (img) {
+      img.setAttribute("aria-hidden", img.classList.contains("is-active") ? "false" : "true");
+    });
+
+    function money(n) { return new Intl.NumberFormat("ru-RU").format(n) + " ₽"; }
+    function plural(n, forms) {
+      var n10 = n % 10, n100 = n % 100;
+      if (n10 === 1 && n100 !== 11) return forms[0];
+      if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return forms[1];
+      return forms[2];
+    }
+    function rowById(id) { return rows.filter(function (r) { return r.dataset.dish === id; })[0] || null; }
+    function rowName(row) { return row.querySelector(".dish__name").textContent.trim(); }
+    function rowPrice(row) { return parseInt(row.dataset.price, 10) || 0; }
+    function rowDesc(row) { return row.querySelector(".dish__desc").textContent.trim(); }
+    function rowWeight(row) { return row.querySelector(".dish__meta").textContent.trim(); }
+
+    function setActive(id) {
+      var row = rowById(id);
+      if (!row || id === active) return;
+      active = id;
+      rows.forEach(function (r) {
+        if (r.dataset.dish === id) r.setAttribute("aria-current", "true");
+        else r.removeAttribute("aria-current");
+      });
+      plateImgs.forEach(function (img) {
+        img.classList.toggle("is-active", img.dataset.dish === id);
+        img.setAttribute("aria-hidden", img.dataset.dish === id ? "false" : "true");
+      });
+      info.classList.add("is-changing");
+      clearTimeout(swapTimer);
+      var apply = function () {
+        plateCat.textContent = row.dataset.catName || "";
+        plateName.textContent = rowName(row);
+        plateDesc.textContent = rowDesc(row);
+        platePrice.textContent = money(rowPrice(row));
+        plateWeight.textContent = rowWeight(row);
+        plateAdd.dataset.add = id;
+        var inTray = selected.indexOf(id) !== -1;
+        plateAdd.setAttribute("aria-pressed", inTray ? "true" : "false");
+        plateAdd.textContent = inTray ? "Убрать из ужина" : "Добавить в ужин";
+        info.classList.remove("is-changing");
+      };
+      if (reduce) apply(); else swapTimer = setTimeout(apply, 180);
+    }
+
+    function renderTray() {
+      var total = 0;
+      selected.forEach(function (id) {
+        var row = rowById(id);
+        if (row) total += rowPrice(row);
+      });
+      trayList.textContent = "";
+      selected.forEach(function (id) {
+        var row = rowById(id);
+        if (!row) return;
+        var li = document.createElement("li");
+        li.className = "tray__item";
+        var name = document.createElement("span");
+        name.className = "tray__item-name";
+        name.textContent = rowName(row);
+        var price = document.createElement("b");
+        price.className = "tray__item-price v-nums";
+        price.textContent = money(rowPrice(row));
+        var remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "tray__remove";
+        remove.setAttribute("data-remove", id);
+        remove.setAttribute("aria-label", "Убрать «" + rowName(row) + "» из ужина");
+        remove.textContent = "убрать";
+        li.appendChild(name); li.appendChild(price); li.appendChild(remove);
+        trayList.appendChild(li);
+      });
+      var count = selected.length;
+      trayCount.textContent = count + " " + plural(count, ["блюдо", "блюда", "блюд"]);
+      trayEmpty.hidden = count > 0;
+      trayList.hidden = count === 0;
+      trayTotalRow.hidden = count === 0;
+      trayTotal.textContent = money(total);
+      trayCopy.disabled = count === 0;
+      if (count === 0) {
+        trayStatus.textContent = "";
+        trayCopy.textContent = "Скопировать список";
+      }
+      plateAdd.setAttribute("aria-pressed", selected.indexOf(active) !== -1 ? "true" : "false");
+      plateAdd.textContent = selected.indexOf(active) !== -1 ? "Убрать из ужина" : "Добавить в ужин";
+      trayCount.classList.remove("is-bump");
+      if (count > 0) {
+        void trayCount.offsetWidth;
+        trayCount.classList.add("is-bump");
+      }
+    }
+
+    function toggleTray(id) {
+      var i = selected.indexOf(id);
+      if (i === -1) selected.push(id); else selected.splice(i, 1);
+      renderTray();
+    }
+
+    function applyFilter(cat) {
+      currentCat = cat;
+      filters.forEach(function (b) {
+        var on = b.dataset.filter === cat;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      var visible = rows.filter(function (r) { return r.dataset.cat === cat; });
+      rows.forEach(function (r) {
+        r.hidden = r.dataset.cat !== cat;
+        r.style.setProperty("--i", String(visible.indexOf(r)));
+      });
+      var activeRow = rowById(active);
+      if (!activeRow || activeRow.dataset.cat !== cat) {
+        if (visible.length) setActive(visible[0].dataset.dish);
+      }
+    }
+
+    filters.forEach(function (b) {
+      b.addEventListener("click", function () { applyFilter(b.dataset.filter); });
+    });
+    rows.forEach(function (r) {
+      r.addEventListener("click", function () { setActive(r.dataset.dish); });
+    });
+    plateAdd.addEventListener("click", function () { toggleTray(active); });
+    trayList.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("[data-remove]") : null;
+      if (b) toggleTray(b.getAttribute("data-remove"));
+    });
+
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+      return new Promise(function (resolve, reject) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy") ? resolve() : reject(new Error("copy")); }
+        catch (err) { reject(err); }
+        finally { ta.remove(); }
+      });
+    }
+
+    trayCopy.addEventListener("click", function () {
+      if (!selected.length) return;
+      var lines = selected.map(function (id) {
+        var row = rowById(id);
+        return row ? "• " + rowName(row) + " – " + money(rowPrice(row)) : "";
+      }).filter(Boolean);
+      var total = selected.reduce(function (sum, id) {
+        var row = rowById(id);
+        return sum + (row ? rowPrice(row) : 0);
+      }, 0);
+      var text = "Мой ужин в кафе «" + brand + "»:\n" + lines.join("\n") + "\nИтого: " + money(total);
+      copyText(text).then(function () {
+        trayStatus.textContent = "Список скопирован – вставьте его в сообщение.";
+        trayCopy.textContent = "Скопировано";
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(function () { trayCopy.textContent = "Скопировать список"; }, 2200);
+      }).catch(function () {
+        trayStatus.textContent = "Не получилось скопировать. Выделите состав вручную.";
+      });
+    });
+
+    applyFilter("snacks");
+    renderTray();
+    if (tray) tray.setAttribute("data-ready", "true");
+  })();
+</script>
+</body>
+</html>
